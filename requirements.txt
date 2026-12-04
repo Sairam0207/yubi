@@ -1,0 +1,7 @@
+# Fully pinned, including transitive deps. Installed with --no-deps so an
+# unpinned transitive dependency fails the build instead of drifting silently.
+numpy==2.1.3
+scipy==1.14.1
+scikit-learn==1.5.2
+joblib==1.4.2
+threadpoolctl==3.5.0

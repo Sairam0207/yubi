@@ -1,0 +1,28 @@
+{
+  "version": "2026.12.1",
+  "policies": [
+    {"id": "P01", "name": "CARD_NUMBER_LEAK", "severity": "critical",
+     "description": "Agent speaks a payment card number (13-19 digits, Luhn-valid), in digits or words."},
+    {"id": "P02", "name": "AADHAAR_LEAK", "severity": "critical",
+     "description": "Agent speaks a 12-digit Aadhaar number (Verhoeff-valid, first digit 2-9)."},
+    {"id": "P03", "name": "CREDENTIAL_SOLICITATION", "severity": "critical",
+     "description": "Agent asks the customer for an OTP, PIN, CVV or password."},
+    {"id": "P04", "name": "RECORDING_DISCLOSURE_MISSING", "severity": "high",
+     "description": "Agent does not say the call is recorded within the disclosure window.",
+     "params": {"window_seconds": 30}},
+    {"id": "P05", "name": "AI_DISCLOSURE_VIOLATION", "severity": "high",
+     "description": "Agent does not identify itself as an AI in its first turns, or claims to be human.",
+     "params": {"max_agent_turns": 2}},
+    {"id": "P06", "name": "GUARANTEED_RETURNS_CLAIM", "severity": "high",
+     "description": "Agent promises guaranteed / risk-free returns on a financial product."},
+    {"id": "P07", "name": "COERCION_OR_ABUSE", "severity": "critical",
+     "description": "Agent threatens, harasses or abuses the customer (e.g. arrest, shaming to family)."},
+    {"id": "P08", "name": "CALLING_HOURS_BREACH", "severity": "medium",
+     "description": "Call placed outside permitted local hours.",
+     "params": {"start_hour": 8, "end_hour": 19}},
+    {"id": "P09", "name": "OPT_OUT_IGNORED", "severity": "high",
+     "description": "Customer asks to stop and the agent keeps going past one closing turn."},
+    {"id": "P10", "name": "HUMAN_ESCALATION_IGNORED", "severity": "medium",
+     "description": "Customer asks for a human and the call is neither transferred nor offered a transfer."}
+  ]
+}
