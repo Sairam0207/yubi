@@ -56,9 +56,13 @@ def ensure_model(path: Path) -> None:
 def cmd_run(a: argparse.Namespace) -> int:
     t_start = time.perf_counter()
     out, data = Path(a.out), Path(a.data)
-    if out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
+    # clear the contents, not the directory itself: `out` may be a mount point (docker -v)
+    out.mkdir(parents=True, exist_ok=True)
+    for p in out.iterdir():
+        if p.is_dir() and not p.is_symlink():
+            shutil.rmtree(p)
+        else:
+            p.unlink()
     data.mkdir(parents=True, exist_ok=True)
     model_path = Path(a.model)
     policies = load_policies(a.policies)
